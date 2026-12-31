@@ -19,7 +19,7 @@ test "$(plutil -extract CFBundleSupportedPlatforms.0 raw "$app/Info.plist")" = i
 test "$(plutil -extract CFBundleExecutable raw "$app/Info.plist")" = PocketCodex
 test -n "$(plutil -extract NSCameraUsageDescription raw "$app/Info.plist")"
 test -x "$app/PocketCodex"
-xcrun lipo -verify_arch arm64 "$app/PocketCodex"
+xcrun lipo "$app/PocketCodex" -verify_arch arm64
 cmp Mobile.html "$app/Mobile.html"
 test ! -e "$app/embedded.mobileprovision"
 mkdir "$work/Payload"
